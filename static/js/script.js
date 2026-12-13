@@ -90,17 +90,21 @@
         return row;
     }
 
+    function renderEmptyRow(text) {
+        const row = document.createElement("tr");
+        row.className = "empty-row";
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.textContent = text;
+        row.append(td);
+        els.filesBody.replaceChildren(row);
+    }
+
     function renderFiles(files) {
         els.filesBody.replaceChildren();
 
         if (!files.length) {
-            const row = document.createElement("tr");
-            row.className = "empty-row";
-            const td = document.createElement("td");
-            td.colSpan = 4;
-            td.textContent = EMPTY_FILES;
-            row.append(td);
-            els.filesBody.append(row);
+            renderEmptyRow(EMPTY_FILES);
             return;
         }
 
@@ -112,6 +116,7 @@
             const data = await requestJSON("/files");
             renderFiles(data.files || []);
         } catch (error) {
+            renderEmptyRow("Could not load files.");
             setMessage(els.filesMessage, error.message, "error");
         }
     }
