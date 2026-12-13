@@ -18,14 +18,20 @@ See docs/architecture.md for the JSON contract shared with the frontend.
 """
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, render_template
 
 load_dotenv()
 
 app = Flask(__name__)
 
+
+@app.get("/")
+def index():
+    return render_template("index.html")
+
+
 # TODO(Member 2): app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
-# TODO(Member 2): register the six routes listed in the module docstring.
+# TODO(Member 2): register the remaining five routes listed in the module docstring.
 
 
 if __name__ == "__main__":
